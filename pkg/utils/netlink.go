@@ -355,3 +355,13 @@ func (n *NetlinkWrapper) LinkSetBrNeighSuppress(ctx context.Context, link netlin
 	defer childSpan.End()
 	return netlink.LinkSetBrNeighSuppress(link, neighSuppress)
 }
+
+// BridgeVlanAddPVID adds the vlan to the link as PVID and untagged (bridge vlan add dev <link> vid <vid> pvid untagged)
+func BridgeVlanAddPVID(ctx context.Context, nl Netlink, link netlink.Link, vid uint16) error {
+	return nl.BridgeVlanAdd(ctx, link, vid, true, true, false, false)
+}
+
+// BridgeVlanAddTrunk adds the vlan to the link as a plain trunk member (bridge vlan add dev <link> vid <vid>)
+func BridgeVlanAddTrunk(ctx context.Context, nl Netlink, link netlink.Link, vid uint16) error {
+	return nl.BridgeVlanAdd(ctx, link, vid, false, false, false, false)
+}

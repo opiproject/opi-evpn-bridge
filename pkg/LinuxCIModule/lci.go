@@ -158,13 +158,13 @@ func setUpBp(bp *infradb.BridgePort) (string, bool) {
 		vid := uint16(BrObj.Spec.VlanID)
 		switch bp.Spec.Ptype {
 		case infradb.Access:
-			if err := nlink.BridgeVlanAdd(ctx, iface, vid, true, true, false, false); err != nil {
+			if err := utils.BridgeVlanAddPVID(ctx, nlink, iface, vid); err != nil {
 				log.Printf("Failed to add vlan to bridge: %v", err)
 				return fmt.Sprintf("Failed to add vlan to bridge: %v", err), false
 			}
 		case infradb.Trunk:
 			// Example: bridge vlan add dev eth2 vid 20
-			if err := nlink.BridgeVlanAdd(ctx, iface, vid, false, false, false, false); err != nil {
+			if err := utils.BridgeVlanAddTrunk(ctx, nlink, iface, vid); err != nil {
 				log.Printf("Failed to add vlan to bridge: %v", err)
 				return fmt.Sprintf("Failed to add vlan to bridge: %v", err), false
 			}
