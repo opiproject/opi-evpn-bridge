@@ -447,7 +447,7 @@ func setUpBridge(lb *infradb.LogicalBridge) (string, bool) {
 			return fmt.Sprintf("LGM: Failed to up Vxlan link %s: %v\n", link, err), false
 		}
 		// Example: bridge vlan add dev vxlan-<lb-vlan-id> vid <lb-vlan-id> pvid untagged
-		if err = nlink.BridgeVlanAdd(ctx, vxlan, uint16(lb.Spec.VlanID), true, true, false, false); err != nil {
+		if err = utils.BridgeVlanAddPVID(ctx, nlink, vxlan, uint16(lb.Spec.VlanID)); err != nil {
 			log.Printf("LGM: Failed to add vlan to bridge %s: %v\n", brTenant, err)
 			return fmt.Sprintf("LGM: Failed to add vlan to bridge %s: %v\n", brTenant, err), false
 		}
